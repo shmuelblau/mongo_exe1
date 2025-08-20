@@ -1,0 +1,258 @@
+🔹 אופרטורים לוגיים
+
+$and – התאמה לכל התנאים.
+
+db.users.find({ $and: [ { age: { $gt: 18 } }, { city: "Tel Aviv" } ] })
+
+
+$or – לפחות אחד מהתנאים.
+
+db.users.find({ $or: [ { city: "Jerusalem" }, { city: "Haifa" } ] })
+
+
+$nor – לא מתקיים אף תנאי.
+
+db.users.find({ $nor: [ { age: { $lt: 18 } }, { city: "Eilat" } ] })
+
+
+$not – שלילה.
+
+db.users.find({ age: { $not: { $gt: 30 } } })
+
+🔹 אופרטורים השוואתיים
+
+$eq – שווה ל־.
+
+db.products.find({ price: { $eq: 100 } })
+
+
+$ne – לא שווה ל־.
+
+db.products.find({ price: { $ne: 50 } })
+
+
+$gt – גדול מ־.
+
+db.products.find({ price: { $gt: 200 } })
+
+
+$gte – גדול או שווה.
+
+db.products.find({ price: { $gte: 100 } })
+
+
+$lt – קטן מ־.
+
+db.products.find({ price: { $lt: 20 } })
+
+
+$lte – קטן או שווה.
+
+db.products.find({ price: { $lte: 50 } })
+
+
+$in – אחד מתוך רשימה.
+
+db.users.find({ city: { $in: ["Tel Aviv", "Haifa"] } })
+
+
+$nin – לא נמצא ברשימה.
+
+db.users.find({ city: { $nin: ["Eilat", "Ashdod"] } })
+
+🔹 אופרטורי אלמנטים
+
+$exists – האם השדה קיים.
+
+db.users.find({ phone: { $exists: true } })
+
+
+$type – בדיקת סוג.
+
+db.users.find({ age: { $type: "int" } })
+
+🔹 אופרטורים על מערכים
+
+$all – כל הערכים נמצאים.
+
+db.courses.find({ tags: { $all: ["python", "mongodb"] } })
+
+
+$elemMatch – התאמה לאלמנט אחד במערך.
+
+db.students.find({ grades: { $elemMatch: { score: { $gt: 90 }, subject: "math" } } })
+
+
+$size – גודל מערך.
+
+db.groups.find({ members: { $size: 5 } })
+
+🔹 אופרטורים לטקסט ו־Regex
+
+$regex – חיפוש לפי ביטוי רגולרי.
+
+db.users.find({ name: { $regex: /^Shmuel/i } })
+
+
+$text – חיפוש טקסט חופשי (מצריך אינדקס טקסט).
+
+db.articles.find({ $text: { $search: "mongodb tutorial" } })
+
+
+$search (Atlas Search) – חיפוש מתקדם ב־Atlas.
+
+🔹 אופרטורים ל־Update
+
+$set – עדכון שדה.
+
+db.users.updateOne({ name: "David" }, { $set: { city: "Haifa" } })
+
+
+$unset – מחיקת שדה.
+
+db.users.updateOne({ name: "David" }, { $unset: { city: "" } })
+
+
+$inc – הגדלה/הקטנה של ערך מספרי.
+
+db.products.updateOne({ name: "Book" }, { $inc: { stock: -1 } })
+
+
+$mul – כפל.
+
+db.products.updateOne({ name: "Laptop" }, { $mul: { price: 1.1 } })
+
+
+$rename – שינוי שם שדה.
+
+db.users.updateOne({}, { $rename: { oldName: "newName" } })
+
+
+$min – עדכון אם הערך קטן יותר.
+
+db.users.updateOne({ _id: 1 }, { $min: { age: 18 } })
+
+
+$max – עדכון אם הערך גדול יותר.
+
+db.users.updateOne({ _id: 1 }, { $max: { age: 65 } })
+
+
+$currentDate – עדכון לתאריך נוכחי.
+
+db.logs.updateOne({ _id: 1 }, { $currentDate: { lastModified: true } })
+
+
+$addToSet – הוספה ייחודית למערך.
+
+db.users.updateOne({ name: "Dana" }, { $addToSet: { hobbies: "reading" } })
+
+
+$push – הוספה למערך.
+
+db.users.updateOne({ name: "Dana" }, { $push: { hobbies: "music" } })
+
+
+$pop – הסרה מהמערך (ראשון/אחרון).
+
+db.users.updateOne({ name: "Dana" }, { $pop: { hobbies: -1 } }) // מסיר ראשון
+
+
+$pull – מחיקה לפי ערך.
+
+db.users.updateOne({ name: "Dana" }, { $pull: { hobbies: "music" } })
+
+
+$each – שימוש עם $push/$addToSet להוספת כמה פריטים.
+
+db.users.updateOne({ name: "Dana" }, { $push: { hobbies: { $each: ["yoga", "travel"] } } })
+
+🔹 אופרטורים ב־Aggregation
+
+$match – סינון מסמכים.
+
+db.orders.aggregate([{ $match: { status: "shipped" } }])
+
+
+$group – קיבוץ עם פונקציות אגגרגציה.
+
+db.orders.aggregate([{ $group: { _id: "$customerId", total: { $sum: "$amount" } } }])
+
+
+$project – בחירת שדות להצגה.
+
+db.users.aggregate([{ $project: { name: 1, city: 1 } }])
+
+
+$sort – מיון.
+
+db.users.aggregate([{ $sort: { age: -1 } }])
+
+
+$limit – הגבלת מספר מסמכים.
+
+db.users.aggregate([{ $limit: 5 }])
+
+
+$skip – דילוג על מסמכים.
+
+db.users.aggregate([{ $skip: 10 }])
+
+
+$lookup – Join בין קולקציות.
+
+db.orders.aggregate([
+  { $lookup: { from: "customers", localField: "customerId", foreignField: "_id", as: "customerDetails" } }
+])
+
+
+
+
+
+
+
+
+
+📑 Regex Cheat Sheet ל־MongoDB
+ביטוי	משמעות	דוגמה	תוצאה
+^abc	מתחיל ב־"abc"	{ name: { $regex: /^Sh/ } }	כל שם שמתחיל ב־"Sh" (Shmuel, Shahar)
+abc$	מסתיים ב־"abc"	{ name: { $regex: /el$/ } }	"Daniel", "Shmuel"
+.	כל תו יחיד (חוץ מ־newline)	{ name: { $regex: /h.m/ } }	"ham", "him", "hum"
+.*	0 או יותר תווים מכל סוג	{ text: { $regex: /ab.*cd/ } }	"abcd", "abXXXXcd"
+\d	ספרה (0–9)	{ phone: { $regex: /\d{3}/ } }	שלוש ספרות רצופות
+\D	כל תו שאינו ספרה	{ code: { $regex: /\D/ } }	מכיל לפחות תו שאינו ספרה
+\w	תו מילה (אות, מספר, _)	{ user: { $regex: /\w+/ } }	מכיל אותיות/מספרים
+\W	לא תו מילה	{ user: { $regex: /\W/ } }	מכיל תו מיוחד (כמו @ או #)
+\s	רווח / tab / newline	{ msg: { $regex: /\s/ } }	טקסט עם רווחים
+\S	כל תו שאינו רווח	{ msg: { $regex: /\S/ } }	טקסט בלי רווחים
+[abc]	אחד מהתווים ברשימה	{ grade: { $regex: /^[ABC]$/ } }	תו יחיד מתוך A או B או C
+[^abc]	לא אחד מהתווים ברשימה	{ grade: { $regex: /^[^ABC]$/ } }	כל תו שהוא לא A/B/C
+[0-9]	טווח ספרות	{ age: { $regex: /^[0-9]{2}$/ } }	גיל בן 2 ספרות
+[a-z]	טווח אותיות קטנות	{ tag: { $regex: /^[a-z]+$/ } }	מילה באנגלית קטנה
+`(abc	def)`	אחד מהביטויים (OR)	`{ city: { $regex: /(Tel Aviv
+?	אפס או פעם אחת	{ word: { $regex: /colou?r/ } }	"color" וגם "colour"
++	פעם אחת או יותר	{ text: { $regex: /ha+/ } }	"ha", "haa", "haaa"
+*	אפס או יותר פעמים	{ text: { $regex: /go*gle/ } }	"ggle", "gogle", "google"
+{n}	בדיוק n פעמים	{ code: { $regex: /^\d{4}$/ } }	מספר בן 4 ספרות
+{n,}	לפחות n פעמים	{ code: { $regex: /^\d{6,}$/ } }	מספר עם 6 ספרות ומעלה
+{n,m}	בין n ל־m פעמים	{ pin: { $regex: /^\d{4,6}$/ } }	מספר בן 4 עד 6 ספרות
+🔹 דוגמאות יישום במונגו
+
+חיפוש טלפונים ישראליים (10 ספרות)
+
+db.contacts.find({ phone: { $regex: /^05\d{8}$/ } })
+
+
+חיפוש אימיילים
+
+db.users.find({ email: { $regex: /^[\w.-]+@[\w.-]+\.[a-z]{2,}$/i } })
+
+
+חיפוש מילים "dog" או "cat"
+
+db.texts.find({ content: { $regex: /(dog|cat)/i } })
+
+
+חיפוש שמות שמתחילים ב־"Sh" בלי תלות באותיות גדולות/קטנות
+
+db.users.find({ name: { $regex: /^sh/, $options: "i" } })

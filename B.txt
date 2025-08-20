@@ -1,0 +1,509 @@
+1. find
+
+סבר: שליפת מסמכים מאוסף.
+
+db.users.find({ age: 20 })
+
+
+הבאת כל המשתמשים שגילם 20.
+
+2. findOne
+
+סבר: שליפת מסמך בודד.
+
+db.users.findOne({ name: "Moshe" })
+
+
+שליפת המשתמש הראשון ששמו Moshe.
+
+3. insertOne
+
+סבר: הוספת מסמך בודד.
+
+db.products.insertOne({ name: "Book", price: 90 })
+
+
+הוספת מוצר חדש בשם Book.
+
+4. insertMany
+
+סבר: הוספת כמה מסמכים יחד.
+
+db.products.insertMany([{ name: "Pen" }, { name: "Pencil" }])
+
+
+הוספת כמה מוצרים יחד.
+
+5. updateOne
+
+סבר: עדכון מסמך אחד.
+
+db.users.updateOne({ name: "David" }, { $set: { age: 25 } })
+
+
+עדכון הגיל של דוד ל-25.
+
+6. updateMany
+
+סבר: עדכון מסמכים רבים.
+
+db.users.updateMany({ city: "Tel Aviv" }, { $set: { active: true } })
+
+
+סימון כל התושבים בת״א כפעילים.
+
+7. deleteOne
+
+סבר: מחיקת מסמך אחד.
+
+db.users.deleteOne({ name: "Dana" })
+
+
+מחיקת המשתמשת Dana.
+
+8. deleteMany
+
+סבר: מחיקת מספר מסמכים.
+
+db.logs.deleteMany({ status: "old" })
+
+
+מחיקת כל הלוגים הישנים.
+
+9. $set
+
+סבר: עדכון או הוספת שדה.
+
+db.users.updateOne({ name: "Tomer" }, { $set: { premium: true } })
+
+
+הפיכת Tomer למשתמש פרימיום.
+
+10. $unset
+
+סבר: מחיקת שדה ממסמך.
+
+db.users.updateOne({ name: "Rina" }, { $unset: { phone: "" } })
+
+
+מחיקת שדה הטלפון של רינה.
+
+11. $inc
+
+סבר: הגדלה/הפחתה של ערך מספרי.
+
+db.counters.updateOne({ _id: "orderId" }, { $inc: { seq: 1 } })
+
+
+הגדלת מונה ההזמנות באחד.
+
+12. $push
+
+סבר: הוספת ערך למערך.
+
+db.users.updateOne({ name: "Eli" }, { $push: { roles: "admin" } })
+
+
+הוספת role חדש לאלי.
+
+13. $pull
+
+סבר: הוצאת ערך ממערך.
+
+db.users.updateOne({ name: "Eli" }, { $pull: { roles: "guest" } })
+
+
+הסרת role מהמשתמש.
+
+14. $addToSet
+
+סבר: הוספה למערך רק אם הערך לא קיים.
+
+db.users.updateOne({ name: "Eli" }, { $addToSet: { roles: "user" } })
+
+
+הוספת user רק אם לא קיים.
+
+15. $in
+
+סבר: מסנן לפי רשימת ערכים.
+
+db.users.find({ city: { $in: ["Jerusalem", "Tel Aviv"] } })
+
+
+שליפת משתמשים משתי ערים.
+
+16. $nin
+
+סבר: לא נמצא ברשימה.
+
+db.users.find({ age: { $nin: [18, 19, 20] } })
+
+
+כל מי שלא בגילאים 18-20.
+
+17. $exists
+
+סבר: בדיקה אם שדה קיים.
+
+db.users.find({ phone: { $exists: true } })
+
+
+שליפת כל מי שיש לו טלפון.
+
+18. $or
+
+סבר: תנאי או.
+
+db.users.find({ $or: [{ city: "Haifa" }, { age: 30 }] })
+
+
+משתמשים מחיפה או בני 30.
+
+19. $and
+
+סבר: תנאי וגם.
+
+db.users.find({ $and: [{ city: "Haifa" }, { age: 30 }] })
+
+
+משתמשים מחיפה ובני 30.
+
+20. $nor
+
+סבר: לא זה וגם לא זה.
+
+db.users.find({ $nor: [{ city: "Haifa" }, { age: 30 }] })
+
+
+משתמשים שלא מחיפה ולא בני 30.
+
+21. $not
+
+סבר: שולל תנאי.
+
+db.users.find({ age: { $not: { $gt: 20 } } })
+
+
+גיל שאינו מעל 20.
+
+22. $gt
+
+סבר: גדול מ־.
+
+db.users.find({ age: { $gt: 25 } })
+
+
+כל מי שמעל גיל 25.
+
+23. $lt
+
+סבר: קטן מ־.
+
+db.users.find({ age: { $lt: 18 } })
+
+
+כל מי שמתחת ל־18.
+
+24. $gte
+
+סבר: גדול או שווה.
+
+db.products.find({ price: { $gte: 100 } })
+
+
+מוצרים שמחירם 100 ומעלה.
+
+25. $lte
+
+סבר: קטן או שווה.
+
+db.products.find({ price: { $lte: 50 } })
+
+
+מוצרים עד 50 ש"ח.
+
+26. $eq
+
+סבר: שווה ל־.
+
+db.users.find({ age: { $eq: 20 } })
+
+
+כל מי שגילו 20.
+
+27. $ne
+
+סבר: שונה מ־.
+
+db.users.find({ status: { $ne: "active" } })
+
+
+משתמשים לא פעילים.
+
+28. $regex
+
+סבר: חיפוש לפי תבנית.
+
+db.users.find({ name: { $regex: "^A" } })
+
+
+שמות שמתחילים ב־A.
+
+29. aggregate
+
+סבר: עיבוד מתקדם, שלבי צינור.
+
+db.orders.aggregate([
+  { $match: { status: "complete" } },
+  { $group: { _id: "$customer", total: { $sum: "$amount" } } }
+])
+
+
+סכימת סכומים ללקוח.
+
+30. $group
+
+סבר: שלב בקיבוץ תוצאות.
+
+db.sales.aggregate([
+  { $group: { _id: "$item", total: { $sum: "$quantity" } } }
+])
+
+
+סכימת כמות לפי מוצר.
+
+31. $match
+
+סבר: סינון בצינור.
+
+db.sales.aggregate([
+  { $match: { year: 2024 } }
+])
+
+
+רק מכירות מ-2024.
+
+32. $project
+
+סבר: בחירת שדות לתוצאה.
+
+db.users.aggregate([
+  { $project: { name: 1, city: 1 } }
+])
+
+
+הצגת רק שם ועיר.
+
+33. $sort
+
+סבר: מיון תוצאות.
+
+db.users.find().sort({ age: -1 })
+
+
+מיון יורד לפי גיל.
+
+34. $limit
+
+סבר: הגבלת כמות תוצאות.
+
+db.users.find().limit(10)
+
+
+10 תוצאות ראשונות.
+
+35. $skip
+
+סבר: דילוג על X תוצאות ראשונות.
+
+db.users.find().skip(20).limit(10)
+
+
+תוצאות 21 עד 30.
+
+36. $count
+
+סבר: ספירת מסמכים.
+
+db.users.count({ city: "Haifa" })
+
+
+כמה מחיפה.
+
+37. distinct
+
+סבר: שליפת ערכים ייחודיים.
+
+db.users.distinct("city")
+
+
+רשימת ערים ללא כפילות.
+
+38. $sum
+
+סבר: סכימת ערכים בצינור.
+
+db.orders.aggregate([
+  { $group: { _id: null, total: { $sum: "$amount" } } }
+])
+
+
+סכום כולל של הזמנות.
+
+39. $avg
+
+סבר: ממוצע ערכים.
+
+db.orders.aggregate([
+  { $group: { _id: null, avgAmount: { $avg: "$amount" } } }
+])
+
+
+ממוצע סכום הזמנה.
+
+40. $min
+
+סבר: ערך מינימלי.
+
+db.orders.aggregate([
+  { $group: { _id: null, minAmount: { $min: "$amount" } } }
+])
+
+
+הזמנה הכי קטנה.
+
+41. $max
+
+סבר: ערך מקסימלי.
+
+db.orders.aggregate([
+  { $group: { _id: null, maxAmount: { $max: "$amount" } } }
+])
+
+
+הזמנה הכי גדולה.
+
+42. $first
+
+סבר: הערך הראשון בקבוצה.
+
+db.orders.aggregate([
+  { $group: { _id: "$customer", firstOrder: { $first: "$$ROOT" } } }
+])
+
+
+ההזמנה הראשונה לכל לקוח.
+
+43. $last
+
+סבר: הערך האחרון בקבוצה.
+
+db.orders.aggregate([
+  { $group: { _id: "$customer", lastOrder: { $last: "$$ROOT" } } }
+])
+
+
+ההזמנה האחרונה לכל לקוח.
+
+44. $lookup
+
+סבר: join בין אוספים (חיבור).
+
+db.orders.aggregate([
+  { $lookup: { from: "users", localField: "userId", foreignField: "_id", as: "user" } }
+])
+
+
+הוספת מידע על המשתמש לכל הזמנה.
+
+45. $replaceRoot
+
+סבר: מחליף את שורש המסמך.
+
+db.orders.aggregate([
+  { $replaceRoot: { newRoot: "$orderDetails" } }
+])
+
+
+הופך את orderDetails לשורש המסמך.
+
+46. $addFields
+
+סבר: מוסיף שדות חדשים.
+
+db.users.aggregate([
+  { $addFields: { yearOfBirth: { $subtract: [2025, "$age"] } } }
+])
+
+
+הוספת שדה שנת לידה.
+
+47. $concat
+
+סבר: חיבור מחרוזות.
+
+db.users.aggregate([
+  { $project: { fullName: { $concat: ["$firstName", " ", "$lastName"] } } }
+])
+
+
+יוצר fullName.
+
+48. $size
+
+סבר: גודל מערך.
+
+db.users.find({ roles: { $size: 2 } })
+
+
+משתמשים עם 2 תפקידים בדיוק.
+
+49. $type
+
+סבר: בדיקה לפי סוג שדה.
+
+db.data.find({ value: { $type: "string" } })
+
+
+רק מסמכים שבהם value הוא מחרוזת.
+
+50. createIndex
+
+סבר: יצירת אינדקס.
+
+db.users.createIndex({ email: 1 }, { unique: true })
+
+
+אינדקס ייחודי על אימייל.
+
+10 דוגמאות מפורטות ל־Regex במונגו
+1. שליפת שמות שמתחילים ב-A:
+db.users.find({ name: { $regex: "^A" } })
+
+2. שליפת אימיילים מג'ימייל:
+db.users.find({ email: { $regex: "@gmail\\.com$" } })
+
+3. שליפת טלפונים שמתחילים ב-05:
+db.users.find({ phone: { $regex: "^05" } })
+
+4. חיפוש משתמשים ששמם מכיל 'lev' (בכל מקום במחרוזת):
+db.users.find({ name: { $regex: "lev" } })
+
+5. חיפוש שמות שמסתיימים ב־"י":
+db.users.find({ name: { $regex: "י$" } })
+
+6. חיפוש כתובות שמתחילות ברחוב (רח'):
+db.addresses.find({ street: { $regex: "^רח'" } })
+
+7. חיפוש מזהים באורך 9 ספרות בדיוק:
+db.users.find({ id: { $regex: "^\\d{9}$" } })
+
+8. חיפוש שם פרטי באותיות בלבד (עברית ואנגלית):
+db.users.find({ firstName: { $regex: "^[A-Za-zא-ת]+$" } })
+
+9. חיפוש קבצים עם סיומת doc או docx:
+db.files.find({ filename: { $regex: "\\.docx?$" } })
+
+10. חיפוש משתמשים עם שתי אותיות ראשונות באנגלית:
+db.users.find({ username: { $regex: "^[A-Za-z]{2}" } })
